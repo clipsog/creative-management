@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Creator OS</div>
+      <nav>
+        <a href="#inspirations" class="nav-link active" data-view="inspirations">Inspirations</a>
+        <a href="#wip" class="nav-link" data-view="wip">Work in progress</a>
+        <a href="#posted" class="nav-link" data-view="posted">Posted</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section id="pipeline" class="view active">
+        <header class="view-header">
+          <h1 id="view-title">Inspirations</h1>
+          <button type="button" class="btn primary" data-action="add-trend">Add inspiration</button>
+        </header>
+        <div class="trends-toolbar">
+          <input type="search" class="trend-search" id="trend-search" placeholder="Search name, notes, tags…" aria-label="Search">
+          <button type="button" class="btn" id="trend-filter-open">Filter<span class="filter-badge" id="trend-filter-badge" hidden></span></button>
+        </div>
+        <div class="card-list" id="trends-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="trend-dialog" class="trend-dialog">
+    <div class="dialog-inner">
+      <h2 id="trend-dialog-title">Add inspiration</h2>
+
+      <form id="trend-form">
+        <input type="hidden" id="trend-id">
+        <label>Name <input type="text" id="trend-name" required></label>
+        <label>Video link <input type="url" id="trend-url" placeholder="Paste video URL"></label>
+        <label>Hook / notes <textarea id="trend-hook" rows="3"></textarea></label>
+        <label>Section
+          <select id="trend-pipeline">
+            <option value="inspiration">Inspirations</option>
+            <option value="wip">Work in progress</option>
+            <option value="posted">Posted</option>
+          </select>
+        </label>
+        <label id="trend-status-field" hidden>Status
+          <select id="trend-status">
+            <option value="Idea">Idea</option>
+            <option value="ToShoot">To shoot</option>
+            <option value="Editing">Editing</option>
+          </select>
+        </label>
+      </form>
+
+      <div class="tags-field">
+        <span class="field-label">Tags</span>
+        <p class="tags-help">Click tags to select. Add new ones under each section with + or Enter.</p>
+        <div id="trend-tags-selected" class="tag-bubbles" aria-live="polite"></div>
+        <div id="trend-tag-presets" class="tag-picker"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+        <button type="submit" class="btn primary" form="trend-form">Save</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="filter-dialog" class="filter-dialog">
+    <div class="dialog-inner">
+      <h2>Filter by tags</h2>
+      <p class="filter-dialog-hint">Tap to filter. Drag tags between sections. Hover and click × to delete.</p>
+      <div class="filter-dialog-tags" id="trend-filter-tags" aria-label="Filter by tag"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="trend-filter-clear">Clear</button>
+        <button type="button" class="btn primary" id="trend-filter-done">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="trends.js?v=19"></script>
+  <script src="app.js?v=19"></script>
+</body>
+</html>
